@@ -1,1014 +1,81 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <title>Sai Kiran Sangeeta | Infrastructure & VDI Portfolio</title>
-
-  <meta name="description"
-        content="Sai Kiran Sangeeta, Senior MS Engineer specializing in Citrix, Azure Virtual Desktop, VMware, Windows Server and AWS WorkSpaces support.">
-
-  <style>
-    :root {
-      --bg: #050816;
-      --card: #0f172a;
-      --accent: #38bdf8;
-      --text: #e5e7eb;
-      --muted: #a6b0c2;
-      --border: rgba(148, 163, 184, 0.28);
-      --teal: #5eead4;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      background: radial-gradient(
-        circle at top,
-        #172138 0%,
-        #020617 55%,
-        #000 100%
-      );
-      color: var(--text);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont,
-                   "Segoe UI", sans-serif;
-      line-height: 1.65;
-    }
-
-    a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    a:hover {
-      text-decoration: underline;
-    }
-
-    a:focus-visible {
-      outline: 2px solid var(--teal);
-      outline-offset: 4px;
-    }
-
-    .page {
-      max-width: 1160px;
-      margin: auto;
-      padding: 30px 20px 50px;
-    }
-
-    header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 24px;
-      margin-bottom: 28px;
-    }
-
-    .hero {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      border: 1px solid var(--border);
-      border-radius: 100px;
-      padding: 5px 12px;
-      color: var(--teal);
-      font-size: 0.78rem;
-    }
-
-    h1 {
-      font-size: clamp(2rem, 4vw, 3rem);
-      margin: 12px 0 6px;
-      line-height: 1.15;
-    }
-
-    .subtitle {
-      color: var(--muted);
-      max-width: 640px;
-    }
-
-    .tagline {
-      color: #a5b4fc;
-      margin: 14px 0;
-    }
-
-    .chips,
-    .badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 12px;
-    }
-
-    .chip,
-    .badge {
-      display: inline-block;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      padding: 3px 10px;
-      font-size: 0.78rem;
-    }
-
-    .badge {
-      color: var(--teal);
-      border-color: rgba(94, 234, 212, 0.35);
-      background: rgba(15, 118, 110, 0.12);
-    }
-
-    .contact,
-    .card {
-      background: linear-gradient(
-        145deg,
-        rgba(15, 23, 42, 0.98),
-        rgba(15, 23, 42, 0.91)
-      );
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 18px;
-      box-shadow: 0 16px 35px rgba(0, 0, 0, 0.25);
-    }
-
-    .contact {
-      width: 290px;
-      flex: 0 0 290px;
-      overflow-wrap: anywhere;
-    }
-
-    .contact p {
-      margin: 8px 0;
-      font-size: 0.88rem;
-    }
-
-    main {
-      display: grid;
-      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-      gap: 20px;
-    }
-
-    section {
-      margin-bottom: 24px;
-    }
-
-    h2 {
-      font-size: 1.02rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: #cbd5e1;
-      margin: 0 0 10px;
-    }
-
-    h3 {
-      font-size: 1rem;
-      margin: 0 0 3px;
-    }
-
-    p {
-      margin: 0 0 12px;
-    }
-
-    .muted {
-      color: var(--muted);
-    }
-
-    .timeline-item {
-      border-left: 2px solid rgba(56, 189, 248, 0.45);
-      padding: 0 0 18px 16px;
-      margin-left: 4px;
-    }
-
-    .timeline-item:last-child {
-      padding-bottom: 0;
-    }
-
-    .meta {
-      color: #a5b4fc;
-      font-size: 0.85rem;
-      margin-bottom: 8px;
-    }
-
-    ul {
-      margin: 7px 0 0;
-      padding-left: 20px;
-    }
-
-    li {
-      padding-left: 2px;
-      margin-bottom: 6px;
-    }
-
-    li::marker {
-      color: var(--accent);
-    }
-
-    .skills {
-      display: grid;
-      grid-template-columns: repeat(
-        auto-fit,
-        minmax(160px, 1fr)
-      );
-      gap: 15px;
-    }
-
-    .skill h3 {
-      color: #a5b4fc;
-      font-size: 0.83rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .skill ul {
-      font-size: 0.84rem;
-    }
-
-    .cert {
-      padding-bottom: 12px;
-      margin-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .cert:last-child {
-      border: none;
-      padding-bottom: 0;
-      margin-bottom: 0;
-    }
-
-    .cert strong {
-      display: block;
-      font-size: 0.9rem;
-    }
-
-    .cert small {
-      color: var(--muted);
-    }
-
-    .project-title {
-      color: var(--accent);
-    }
-
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.8rem;
-      padding-top: 20px;
-    }
-
-    @media (max-width: 880px) {
-      header {
-        flex-direction: column;
-      }
-
-      .contact {
-        width: 100%;
-        flex-basis: auto;
-      }
-
-      main {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 420px) {
-      .page {
-        padding: 20px 12px 35px;
-      }
-
-      .card,
-      .contact {
-        padding: 14px;
-        border-radius: 15px;
-      }
-
-      .skills {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
-</head>
-
-<body>
-
-<div class="page">
-
-  <!-- HEADER -->
-  <header>
-
-    <div class="hero">
-
-      <span class="eyebrow">
-        Open to Sr. Citrix / AVD / Windows roles
-      </span>
-
-      <h1>Sai Kiran Sangeeta</h1>
-
-      <p class="subtitle">
-        Senior MS Engineer at NTT DATA specializing in
-        Citrix, Azure Virtual Desktop, Windows Server,
-        VMware and AWS WorkSpaces support.
-        IT Infrastructure Specialist with 7+ years
-        of enterprise infrastructure experience.
-      </p>
-
-      <p class="tagline">
-        Citrix XenApp/XenDesktop • PVS / MCS • NetScaler •
-        AVD • FSLogix • VMware ESXi / vCenter •
-        AWS WorkSpaces • ITIL Operations
-      </p>
-
-      <div class="chips">
-        <span class="chip">7+ Years Experience</span>
-        <span class="chip">Citrix &amp; AVD Specialist</span>
-        <span class="chip">AWS WorkSpaces</span>
-        <span class="chip">Hyderabad, India</span>
-      </div>
-
-    </div>
-
-    <!-- CONTACT -->
-    <aside class="contact">
-
-      <h2>Contact</h2>
-
-      <p>
-        <strong>Phone:</strong>
-        +91-9494259982
-      </p>
-
-      <p>
-        <strong>Email:</strong>
-        <a href="mailto:kiran.sangeeta99@gmail.com">
-          kiran.sangeeta99@gmail.com
-        </a>
-      </p>
-
-      <p>
-        <strong>LinkedIn:</strong>
-        <a
-          href="https://www.linkedin.com/in/saikiran-sangeeta-b8bab2256/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Sai Kiran Sangeeta
-        </a>
-      </p>
-
-      <p>
-        <strong>Location:</strong>
-        Hyderabad, India
-      </p>
-
-    </aside>
-
-  </header>
-
-  <main>
-
-    <!-- LEFT COLUMN -->
-    <div class="left-column">
-
-      <!-- SUMMARY -->
-      <section id="summary">
-
-        <h2>Professional Summary</h2>
-
-        <div class="card">
-
-          <p>
-            IT Infrastructure Specialist with
-            <strong>7+ years of experience</strong>
-            in Citrix Administration, Azure Virtual Desktop,
-            Windows Server, VMware and enterprise VDI operations.
-          </p>
-
-          <p>
-            Experienced in Citrix XenApp/XenDesktop,
-            PVS/MCS, NetScaler, FSLogix, VMware vSphere,
-            infrastructure monitoring, incident management,
-            performance troubleshooting and ITIL-based operations.
-          </p>
-
-          <p>
-            Previously supported the
-            <strong>EXL client at NTT DATA</strong>
-            until November 2026.
-          </p>
-
-          <p>
-            Since <strong>December 2026</strong>,
-            assigned to the
-            <strong>ASM client at NTT DATA</strong>
-            for Amazon WorkSpaces support.
-          </p>
-
-          <p>
-            Currently focused on AWS WorkSpaces
-            knowledge transfer, support processes,
-            operational health checks, troubleshooting,
-            image management support and BAU readiness.
-          </p>
-
-        </div>
-
-      </section>
-
-      <!-- EXPERIENCE -->
-      <section id="experience">
-
-        <h2>Professional Experience</h2>
-
-        <div class="card">
-
-          <!-- CURRENT ASM CLIENT -->
-          <article class="timeline-item">
-
-            <h3>
-              Senior MS Engineer |
-              AWS WorkSpaces Support
-            </h3>
-
-            <div class="meta">
-              NTT DATA | ASM Client
-              <br>
-              December 2026 – Present
-            </div>
-
-            <p class="muted">
-              Assigned to the ASM client engagement
-              for Amazon WorkSpaces operational support,
-              with an initial focus on knowledge transfer,
-              support readiness and understanding
-              day-to-day operational responsibilities.
-            </p>
-
-            <ul>
-
-              <li>
-                Participating in AWS WorkSpaces
-                knowledge-transfer and shadowing sessions
-                to understand the existing infrastructure,
-                operational procedures and support processes.
-              </li>
-
-              <li>
-                Preparing to support WorkSpaces health checks,
-                virtual desktop availability monitoring
-                and routine operational activities.
-              </li>
-
-              <li>
-                Building troubleshooting knowledge for
-                WorkSpaces login failures, connectivity issues,
-                client problems and performance incidents.
-              </li>
-
-              <li>
-                Understanding WorkSpaces provisioning,
-                restart, rebuild, restore and maintenance
-                processes under approved change controls.
-              </li>
-
-              <li>
-                Coordinating with relevant teams to clarify
-                image management responsibilities,
-                access requirements and escalation procedures.
-              </li>
-
-              <li>
-                Supporting documentation of BAU processes,
-                operational checklists and troubleshooting
-                procedures for the new support engagement.
-              </li>
-
-              <li>
-                Following ITIL-based Incident, Request,
-                Change and Problem Management practices.
-              </li>
-
-            </ul>
-
-            <div class="badges">
-              <span class="badge">Amazon WorkSpaces</span>
-              <span class="badge">AWS</span>
-              <span class="badge">VDI Support</span>
-              <span class="badge">Image Management</span>
-              <span class="badge">ITIL</span>
-            </div>
-
-          </article>
-
-          <!-- PREVIOUS EXL CLIENT -->
-          <article class="timeline-item">
-
-            <h3>
-              Sr. Citrix / Azure Administrator
-            </h3>
-
-            <div class="meta">
-              NTT DATA | EXL Client
-              <br>
-              October 2022 – November 2026
-            </div>
-
-            <ul>
-
-              <li>
-                Provided L2 support for global Citrix
-                environments with 5000+ concurrent users,
-                managing escalations and ensuring
-                high availability.
-              </li>
-
-              <li>
-                Administered Citrix XenApp/XenDesktop
-                6.x–7.x/7.15/1912/2203/2402,
-                including StoreFront, Web Interface,
-                Delivery Groups and policies.
-              </li>
-
-              <li>
-                Managed Citrix infrastructure components
-                including Delivery Controllers, PVS/MCS,
-                vDisks, golden images and master images.
-              </li>
-
-              <li>
-                Administered Symantec VIP MFA,
-                including token provisioning,
-                activation, enrollment and troubleshooting.
-              </li>
-
-              <li>
-                Supported Citrix Cloud, NetScaler
-                and Azure infrastructure,
-                including load balancing, SSL certificates
-                and session policies.
-              </li>
-
-              <li>
-                Troubleshot profile corruption,
-                login failures, session slowness,
-                connection drops and ICA/IMA issues.
-              </li>
-
-              <li>
-                Improved overall VDI stability
-                to 99.7% uptime through monitoring
-                and operational improvements.
-              </li>
-
-              <li>
-                Managed XenApp 6.5 through AppCenter,
-                including application publishing,
-                session shadowing, printer mapping
-                and server load evaluation.
-              </li>
-
-              <li>
-                Performed daily infrastructure health checks,
-                patch compliance reviews and proactive
-                monitoring, reducing incident volume by 30%.
-              </li>
-
-              <li>
-                Supported VMware ESXi/vCenter operations,
-                including snapshots, cloning,
-                VM templates and vMotion troubleshooting.
-              </li>
-
-              <li>
-                Used Citrix Director and EdgeSight
-                for monitoring, reporting and
-                performance troubleshooting.
-              </li>
-
-              <li>
-                Followed ITIL processes using ServiceNow
-                for Incident, Request, Change
-                and Problem Management.
-              </li>
-
-            </ul>
-
-          </article>
-
-          <!-- AVD EXPERIENCE -->
-          <article class="timeline-item">
-
-            <h3>AVD Engineer (L1)</h3>
-
-            <div class="meta">
-              NTT DATA | Azure Virtual Desktop Practice
-              <br>
-              Within Previous NTT DATA Assignment
-            </div>
-
-            <ul>
-
-              <li>
-                Assisted in deploying and configuring
-                Azure Virtual Desktop host pools,
-                session hosts and virtual machines
-                using Azure Portal.
-              </li>
-
-              <li>
-                Supported master image creation
-                and optimization for pooled
-                and personal desktops.
-              </li>
-
-              <li>
-                Monitored session host performance
-                using Azure Monitor and Log Analytics.
-              </li>
-
-              <li>
-                Troubleshot FSLogix profile containers,
-                storage issues and user login problems.
-              </li>
-
-              <li>
-                Supported AVD patching, maintenance,
-                updates and autoscaling operations.
-              </li>
-
-              <li>
-                Contributed to automation using
-                PowerShell, Azure CLI and Azure Automation,
-                improving AVD stability by 35%.
-              </li>
-
-              <li>
-                Assisted with Conditional Access,
-                MFA and user onboarding/offboarding.
-              </li>
-
-            </ul>
-
-          </article>
-
-          <!-- ITC INFOTECH -->
-          <article class="timeline-item">
-
-            <h3>
-              Sr. Citrix / System (Windows) Administrator
-            </h3>
-
-            <div class="meta">
-              ITC Infotech, Hyderabad
-              <br>
-              August 2017 – October 2022
-            </div>
-
-            <ul>
-
-              <li>
-                Implemented and administered Citrix XenApp
-                6.5 / 7.x / 1912 LTSR and XenDesktop
-                5.6 / 7.x / 1912 LTSR across global sites.
-              </li>
-
-              <li>
-                Managed CVAD 1912 / 2203 LTSR
-                environments supporting 15,000+
-                concurrent users.
-              </li>
-
-              <li>
-                Deployed and maintained VDI using
-                PVS and MCS, including vDisk creation,
-                versioning, streaming and golden images.
-              </li>
-
-              <li>
-                Installed and managed Citrix Provisioning
-                Services, Delivery Controllers,
-                StoreFront and site configurations.
-              </li>
-
-              <li>
-                Configured Citrix NetScaler 12.1/13.1
-                for load balancing, SSL,
-                traffic policies and GSLB failover.
-              </li>
-
-              <li>
-                Diagnosed ICA/IMA connectivity,
-                login, profile and performance issues
-                using Citrix Director and EdgeSight.
-              </li>
-
-              <li>
-                Supported Windows Server,
-                IIS and backend application infrastructure.
-              </li>
-
-              <li>
-                Executed monthly patching and deployments
-                and supported Citrix Cloud
-                and Azure hybrid environments.
-              </li>
-
-              <li>
-                Led XenApp 6.5 to 7.x migrations,
-                increasing application launch success
-                by 15%.
-              </li>
-
-              <li>
-                Reduced troubleshooting time by 40%
-                through SOPs and technical runbooks.
-              </li>
-
-              <li>
-                Created RCAs and technical documentation
-                and followed ITIL processes
-                using ServiceNow.
-              </li>
-
-            </ul>
-
-          </article>
-
-        </div>
-
-      </section>
-
-      <!-- PROJECTS -->
-      <section id="projects">
-
-        <h2>Projects</h2>
-
-        <div class="card">
-
-          <article class="timeline-item">
-
-            <h3 class="project-title">
-              ASM | AWS WorkSpaces Support
-            </h3>
-
-            <div class="meta">
-              NTT DATA | ASM Client
-              <br>
-              December 2026 – Present
-            </div>
-
-            <p class="muted">
-              AWS WorkSpaces operational support engagement
-              focused on virtual desktop infrastructure,
-              knowledge transfer, incident troubleshooting,
-              image management support and BAU operations.
-            </p>
-
-            <p class="muted">
-              The project focuses on understanding
-              the existing environment and establishing
-              reliable operational support processes
-              during the client transition.
-            </p>
-
-            <ul>
-
-              <li>
-                AWS WorkSpaces operational health checks
-                and availability monitoring.
-              </li>
-
-              <li>
-                WorkSpaces login and connectivity
-                troubleshooting workflows.
-              </li>
-
-              <li>
-                User incident triage and escalation.
-              </li>
-
-              <li>
-                WorkSpaces restart, rebuild and restore
-                process familiarization.
-              </li>
-
-              <li>
-                Image management and maintenance
-                support responsibilities.
-              </li>
-
-              <li>
-                Knowledge transfer, shadowing
-                and operational documentation.
-              </li>
-
-              <li>
-                ITIL-based Incident, Request
-                and Change Management.
-              </li>
-
-            </ul>
-
-            <div class="badges">
-              <span class="badge">Amazon WorkSpaces</span>
-              <span class="badge">AWS</span>
-              <span class="badge">Cloud VDI</span>
-              <span class="badge">Incident Management</span>
-              <span class="badge">Image Management</span>
-              <span class="badge">ITIL</span>
-            </div>
-
-          </article>
-
-        </div>
-
-      </section>
-
-    </div>
-
-    <!-- RIGHT COLUMN -->
-    <aside class="right-column">
-
-      <!-- SKILLS -->
-      <section id="skills">
-
-        <h2>Technical Skills</h2>
-
-        <div class="card">
-
-          <div class="skills">
-
-            <!-- AWS WORKSPACES -->
-            <div class="skill">
-
-              <h3>AWS WorkSpaces</h3>
-
-              <ul>
-                <li>Amazon WorkSpaces Support</li>
-                <li>Virtual Desktop Monitoring</li>
-                <li>Login Troubleshooting</li>
-                <li>Connectivity Troubleshooting</li>
-                <li>Performance Troubleshooting</li>
-                <li>Image Management Support</li>
-                <li>Incident Management</li>
-                <li>Operational Health Checks</li>
-                <li>Knowledge Transfer</li>
-                <li>BAU Support Processes</li>
-              </ul>
-
-            </div>
-
-            <!-- CITRIX -->
-            <div class="skill">
-
-              <h3>Citrix</h3>
-
-              <ul>
-                <li>XenApp/XenDesktop 6.5–2402 LTSR</li>
-                <li>CVAD 1912 / 2203 / 2402</li>
-                <li>PVS &amp; MCS Provisioning</li>
-                <li>vDisk Streaming &amp; Images</li>
-                <li>StoreFront / Web Interface</li>
-                <li>Citrix Studio &amp; Director</li>
-                <li>Citrix Policies</li>
-                <li>License Server &amp; Data Store</li>
-              </ul>
-
-            </div>
-
-            <!-- NETSCALER -->
-            <div class="skill">
-
-              <h3>NetScaler &amp; MFA</h3>
-
-              <ul>
-                <li>NetScaler Gateway</li>
-                <li>Load Balancing</li>
-                <li>SSL Certificates</li>
-                <li>GSLB &amp; Monitors</li>
-                <li>Symantec VIP MFA</li>
-              </ul>
-
-            </div>
-
-            <!-- AVD -->
-            <div class="skill">
-
-              <h3>AVD &amp; Azure</h3>
-
-              <ul>
-                <li>AVD Host Pools</li>
-                <li>Session Hosts</li>
-                <li>FSLogix Profiles</li>
-                <li>Azure Monitor</li>
-                <li>Log Analytics</li>
-                <li>Conditional Access</li>
-                <li>MFA</li>
-                <li>Autoscaling</li>
-                <li>PowerShell Automation</li>
-              </ul>
-
-            </div>
-
-            <!-- VMWARE -->
-            <div class="skill">
-
-              <h3>VMware &amp; Windows</h3>
-
-              <ul>
-                <li>VMware ESXi</li>
-                <li>VMware vCenter</li>
-                <li>vSphere HA/DRS</li>
-                <li>VM Templates</li>
-                <li>Snapshots &amp; Cloning</li>
-                <li>vMotion</li>
-                <li>P2V / V2V Migrations</li>
-                <li>Windows Server 2008–2019</li>
-                <li>Windows 10/11</li>
-              </ul>
-
-            </div>
-
-            <!-- TOOLS -->
-            <div class="skill">
-
-              <h3>Tools &amp; Processes</h3>
-
-              <ul>
-                <li>ServiceNow</li>
-                <li>BMC Remedy</li>
-                <li>HP SM9</li>
-                <li>ControlUp</li>
-                <li>ITIL Operations</li>
-                <li>Incident Management</li>
-                <li>Change Management</li>
-                <li>Problem Management</li>
-              </ul>
-
-            </div>
-
-          </div>
-
-          <div class="badges">
-            <span class="badge">Citrix VDI</span>
-            <span class="badge">AVD</span>
-            <span class="badge">AWS WorkSpaces</span>
-            <span class="badge">NetScaler</span>
-            <span class="badge">FSLogix</span>
-            <span class="badge">VMware</span>
-            <span class="badge">ITIL</span>
-          </div>
-
-        </div>
-
-      </section>
-
-      <!-- CERTIFICATIONS -->
-      <section id="certifications">
-
-        <h2>Certifications</h2>
-
-        <div class="card">
-
-          <div class="cert">
-            <strong>
-              CCNA 2020: Virtualization Concepts
-            </strong>
-            <small>
-              Skillsoft | Nov 2025 | ID: 17248289
-            </small>
-          </div>
-
-          <div class="cert">
-            <strong>
-              Microsoft Azure Administrator:
-              Management Groups &amp; Resource Groups
-            </strong>
-            <small>
-              Skillsoft | Nov 2025 | ID: 17248415
-            </small>
-          </div>
-
-          <div class="cert">
-            <strong>
-              Project Management Foundations
-            </strong>
-            <small>
-              LinkedIn | Nov 2025
-            </small>
-          </div>
-
-          <div class="cert">
-            <strong>
-              Learning Virtualization
-            </strong>
-            <small>
-              LinkedIn | Apr 2025
-            </small>
-          </div>
+
+Skip to main content
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Sai
+Copilot Chat (Basic)
+
+
+
+Auto
+
+
+
+
+december 2026
+
+Reasoned for 10s
+The generated "index_ASM_Dec2026.html" file was saved to OneDrive.
+Perfect, Sai Kiran! ✅ I've updated your portfolio with the correct experience dates.
+
+Updated NTT DATA Experience
+1. ASM Client | AWS WorkSpaces Support
+
+Role: Senior MS Engineer
+Period: December 2026 – Present
+Technology: Amazon WorkSpaces
+2. EXL Client | Citrix / Azure Administration
+
+Role: Sr. Citrix / Azure Administrator
+Period: October 2022 – November 2026
+✅ Download your updated portfolio
+
+index_ASM_Dec2026.html
+HTML file
+
+
+The updated file includes your new ASM experience, AWS WorkSpaces project, technical skills, and existing professional experience.
+
+GitHub: Your Portfolio Repository
+
+Your live website will reflect the changes after you replace index.html in GitHub and commit the update.
+
+
+
+
+
+
+send me the code
+Sai Kiran, here is the complete updated HTML code for your portfolio, including your EXL assignment ending in November 2026 and your new ASM AWS WorkSpaces assignment starting in December 2026.
+
+
+
 
           <div class="cert">
             <strong>
@@ -1018,7 +85,7 @@
               NTT DATA Inc | Mar 2025 | ID: 13762441
             </small>
           </div>
-
+ 
           <div class="cert">
             <strong>
               Career Essentials in System Administration
@@ -1027,7 +94,7 @@
               Microsoft &amp; LinkedIn | Jun 2024
             </small>
           </div>
-
+ 
           <div class="cert">
             <strong>
               Citrix XenDesktop 7:
@@ -1037,36 +104,36 @@
               Skillsoft | Jun 2024 | ID: 9608362
             </small>
           </div>
-
+ 
         </div>
-
+ 
       </section>
-
+ 
       <!-- EDUCATION -->
       <section id="education">
-
+ 
         <h2>Education</h2>
-
+ 
         <div class="card">
-
+ 
           <strong>B.Sc (Computers)</strong>
-
+ 
           <p>
             Sri Venkateswara University (SVU), India
           </p>
-
+ 
           <p class="muted">
             2012 – 2015
           </p>
-
+ 
         </div>
-
+ 
       </section>
-
+ 
     </aside>
-
+ 
   </main>
-
+ 
   <!-- FOOTER -->
   <footer>
     &copy; <span id="year"></span>
@@ -1074,13 +141,189 @@
     Senior MS Engineer |
     Citrix / AVD / AWS WorkSpaces
   </footer>
-
+ 
 </div>
-
+ 
 <script>
   document.getElementById("year").textContent =
     new Date().getFullYear();
 </script>
-
+ 
 </body>
 </html>
+What's updated
+New experience: NTT DATA, ASM Client, December 2026 to Present.
+Previous experience: NTT DATA, EXL Client, October 2022 to November 2026.
+New project: ASM | AWS WorkSpaces Support.
+Skills: Added AWS WorkSpaces support and transition responsibilities.
+Existing content: Preserved your Citrix, AVD, VMware, certifications, and education details.
+The ASM section describes your current transition and support scope without overstating completed production work.
+
+
+
+
+
+Sources
+
+give me url to access
+🌐 Your Portfolio Website:
+
+https://saikiransangeeta99-ai.github.io/
+
+🔗 GitHub Repository:
+
+https://github.com/Saikiransangeeta99-ai/SaikiranSangeeta.github.io
+
+Note: Your latest changes will appear on the website after you commit the updated index.html file to the repository and GitHub Pages publishes it.
+
+
+
+
+
+
+still not updated
+Sai Kiran, I found the problem! ✅
+
+You have two different GitHub repositories, and we've been working with the wrong one for your live website.
+github
+
+🔴 Why your portfolio isn't updating
+Repository 1: SaikiranSangeeta.github.io
+
+This is the repository we've been discussing.
+
+Repository 2: https://github.com/Saikiransangeeta99-ai/saikiransangeeta99-ai.github.io
+
+This is the repository matching your live website's address.
+
+Your live website still displays the old content.
+github
+
+✅ Solution: Update the correct repository
+Step 1: Open this repository:
+
+👉 https://github.com/Saikiransangeeta99-ai/saikiransangeeta99-ai.github.io
+
+Step 2: Click index.html.
+
+Step 3: Click the pencil icon to edit the file.
+
+Step 4: Replace the existing HTML with the complete updated code I provided.
+
+Step 5: Click Commit changes and confirm the commit to the main branch.
+
+🌐 Check your updated portfolio
+https://saikiransangeeta99-ai.github.io/
+
+Allow a few minutes for GitHub Pages to deploy the changes, then refresh the website.
+
+Important
+Use the second repository from now on.
+
+That repository's name matches the GitHub Pages URL you're trying to update. This explains why editing the first repository wasn't updating the website.
+
+Once you've committed the code to the second repository, your new NTT DATA | ASM Client (December 2026 – Present) experience should appear after deployment.
+
+
+
+
+
+
+Sources
+
+expand 4th point
+Step 4: Replace the existing HTML code with the updated portfolio code
+Follow these steps carefully to update your Saikiran Sangeeta Portfolio.
+
+1. Open the correct GitHub repository
+
+https://github.com/Saikiransangeeta99-ai/saikiransangeeta99-ai.github.io
+
+2. Open the HTML file
+
+Make sure you're on the main branch.
+Find the file named index.html.
+Click it to open the existing website code.
+3. Enter edit mode
+
+Look at the top-right corner of the file.
+Click the pencil icon (Edit this file).
+GitHub will open the code editor.
+4. Remove the old HTML code
+
+Click anywhere inside the code editor.
+Press Ctrl + A to select all the existing code.
+Press Backspace or Delete.
+5. Copy the updated portfolio code
+
+Open my previous response containing the complete HTML code.
+
+Find the code beginning with <!DOCTYPE html>.
+Click Copy code at the top-right of the code block.
+Make sure you've copied the entire code, including the closing </html> tag.
+6. Paste the new HTML code
+
+Return to the GitHub editor.
+Click inside the empty editor.
+Press Ctrl + V.
+Confirm the code begins with <!DOCTYPE html> and ends with </html>.
+7. Verify the updated experience
+
+Before saving, press Ctrl + F and search for:
+
+ASM Client
+
+You should find:
+
+NTT DATA | ASM Client
+December 2026 – Present
+Senior MS Engineer | AWS WorkSpaces Support
+Also search for:
+
+EXL Client
+
+You should find:
+
+NTT DATA | EXL Client
+October 2022 – November 2026
+Step 5: Save your changes
+Click the green Commit changes button.
+
+Enter the commit message:
+
+Updated portfolio with ASM AWS WorkSpaces experience
+
+Select Commit directly to the main branch.
+
+Click Commit changes again.
+
+Step 6: View your updated website
+Open:
+
+🌐 Saikiran Sangeeta Portfolio
+
+Wait a few minutes for GitHub Pages to publish the changes.
+
+Then press Ctrl + Shift + R to refresh.
+
+✅ Your portfolio should now display the new ASM AWS WorkSpaces experience, along with your previous EXL experience.
+
+Note: This replaces the existing website design with the updated HTML design. Your old version remains available in GitHub's commit history.
+
+
+
+
+
+
+
+I don’t have the updated HTML—generate it
+
+How do I check whether GitHub Pages deployed?
+
+What if I can’t find index.html?
+
+
+
+
+
+AI-generated content may be incorrect

@@ -1,329 +1,1303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+  <meta charset="UTF-8" />
+  <title>Saikiran Sangeeta Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-Skip to main content
+  <!-- Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    integrity="sha512-1ycn6IcaQQ40/MKBW2W4Rhis/DbILU74C1vSrLJxCq57o941Ym01SwNsOMqvEBFlcgUa6xLiPY/NS5R+E6ztJQ=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
 
+  <style>
+    :root {
+      --bg-main: #050816;
+      --bg-card: rgba(13, 16, 35, 0.9);
+      --accent: #f973ff;
+      --accent-soft: #7c3aed;
+      --accent-alt: #22d3ee;
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --border-soft: rgba(148, 163, 184, 0.25);
+      --radius-xl: 22px;
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.7);
+      --transition-fast: 0.25s ease;
+      --transition-slow: 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
+    html {
+      scroll-behavior: smooth;
+    }
 
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.12), transparent 55%),
+        radial-gradient(circle at 100% 0%, rgba(216, 180, 254, 0.16), transparent 55%),
+        radial-gradient(circle at 50% 100%, rgba(96, 165, 250, 0.12), transparent 55%),
+        var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
 
+    /* floating stars / particles */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -50%;
+      background-image:
+        radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.15) 1px, transparent 1px),
+        radial-gradient(circle at 60% 80%, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+        radial-gradient(circle at 80% 10%, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+      background-size: 140px 140px, 210px 210px, 300px 300px;
+      opacity: 0.45;
+      pointer-events: none;
+      z-index: -1;
+      animation: drift 48s linear infinite;
+    }
 
+    @keyframes drift {
+      to {
+        transform: translate3d(150px, 200px, 0);
+      }
+    }
 
+    .page-wrapper {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 18px 80px;
+    }
 
+    /* NAVBAR */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(
+          to bottom,
+          rgba(15, 23, 42, 0.85),
+          rgba(15, 23, 42, 0.25)
+        );
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      margin: 14px auto 28px;
+      padding: 8px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.75);
+      max-width: 1040px;
+    }
 
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 0.98rem;
+    }
 
+    .logo-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 0 0, #f97316, #a855f7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.9);
+    }
 
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      font-size: 0.88rem;
+    }
 
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      padding: 6px 10px;
+      border-radius: 999px;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
 
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: rgba(79, 70, 229, 0.35);
+      color: white;
+      transform: translateY(-1px);
+    }
 
+    .nav-cta {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
 
+    .btn {
+      border-radius: 999px;
+      padding: 7px 16px;
+      font-size: 0.86rem;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: radial-gradient(circle at 0 0, rgba(248, 250, 252, 0.18), transparent),
+        linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.9));
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+        border-color var(--transition-fast), background var(--transition-fast);
+    }
 
+    .btn-primary {
+      border: none;
+      background: linear-gradient(135deg, #f973ff, #7c3aed, #22d3ee);
+      color: #0b1020;
+      font-weight: 600;
+      box-shadow: 0 0 25px rgba(244, 114, 182, 0.6);
+    }
 
+    .btn:hover {
+      transform: translateY(-1px) translateZ(0);
+      box-shadow: var(--shadow-soft);
+    }
 
+    /* HERO */
+    .section {
+      margin-bottom: 70px;
+      position: relative;
+    }
 
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(240px, 0.9fr);
+      gap: 40px;
+      align-items: center;
+      margin-top: 12px;
+    }
 
+    .hero-heading {
+      font-size: clamp(2.2rem, 4vw, 3.1rem);
+      line-height: 1.1;
+      letter-spacing: 0.02em;
+      margin-bottom: 10px;
+      background: linear-gradient(120deg, #f973ff, #fde68a, #22d3ee);
+      -webkit-background-clip: text;
+      color: transparent;
+      animation: gradientShift 9s ease infinite;
+      background-size: 200% 200%;
+    }
 
+    @keyframes gradientShift {
+      0% {
+        background-position: 0 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0 50%;
+      }
+    }
 
+    .hero-subtitle {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: #c4c7f5;
+      margin-bottom: 14px;
+    }
 
+    .hero-role-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(15, 118, 110, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.4);
+      color: #a5f3fc;
+      font-size: 0.75rem;
+      margin-bottom: 14px;
+    }
 
+    .hero-summary {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      max-width: 38rem;
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
 
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
 
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
 
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
 
-Sai
-Copilot Chat (Basic)
+    .hero-meta i {
+      font-size: 0.9rem;
+    }
 
+    .hero-photo-wrapper {
+      justify-self: center;
+      position: relative;
+    }
 
+    .hero-orbit {
+      width: 260px;
+      height: 260px;
+      border-radius: 999px;
+      border: 1px dashed rgba(148, 163, 184, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      animation: orbitPulse 6s ease-in-out infinite;
+    }
 
-Auto
+    @keyframes orbitPulse {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.9;
+      }
+      50% {
+        transform: scale(1.03);
+        opacity: 1;
+      }
+    }
 
+    .hero-photo {
+      width: 210px;
+      height: 210px;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 3px solid rgba(248, 250, 252, 0.9);
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.95);
+      transform: translateZ(0);
+      transition: transform 0.5s ease, box-shadow 0.5s ease;
+      background: #020617;
+    }
 
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: translateY(0);
+      transition: transform 0.75s ease-out;
+    }
 
+    .hero-photo:hover {
+      transform: translateY(-6px) rotate(-1deg);
+      box-shadow: 0 24px 55px rgba(15, 23, 42, 1);
+    }
 
-december 2026
+    .hero-photo:hover img {
+      transform: translateY(-4px) scale(1.03);
+    }
 
-Reasoned for 10s
-The generated "index_ASM_Dec2026.html" file was saved to OneDrive.
-Perfect, Sai Kiran! ✅ I've updated your portfolio with the correct experience dates.
+    .hero-photo-label {
+      position: absolute;
+      bottom: -8px;
+      right: -4px;
+      background: linear-gradient(135deg, #22c55e, #22d3ee);
+      color: #020617;
+      font-size: 0.7rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.5);
+    }
 
-Updated NTT DATA Experience
-1. ASM Client | AWS WorkSpaces Support
+    .floating-chip {
+      position: absolute;
+      top: 8px;
+      left: -8px;
+      font-size: 0.75rem;
+      padding: 5px 10px;
+      background: rgba(30, 64, 175, 0.9);
+      border-radius: 999px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.85);
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      animation: float 5s ease-in-out infinite;
+    }
 
-Role: Senior MS Engineer
-Period: December 2026 – Present
-Technology: Amazon WorkSpaces
-2. EXL Client | Citrix / Azure Administration
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-6px);
+      }
+    }
 
-Role: Sr. Citrix / Azure Administrator
-Period: October 2022 – November 2026
-✅ Download your updated portfolio
+    /* SECTION HEADER */
+    .section-header {
+      margin-bottom: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+    }
 
-index_ASM_Dec2026.html
-HTML file
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #9ca3ff;
+    }
 
+    .section-subtitle {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
 
-The updated file includes your new ASM experience, AWS WorkSpaces project, technical skills, and existing professional experience.
+    /* CARDS */
+    .card {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.98), rgba(17, 24, 39, 0.98));
+      border-radius: var(--radius-xl);
+      padding: 18px 18px 16px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+      transform-origin: center;
+      transition: transform var(--transition-slow), box-shadow var(--transition-fast),
+        border-color var(--transition-fast), background var(--transition-fast);
+    }
 
-GitHub: Your Portfolio Repository
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at 0 0, rgba(244, 114, 182, 0.08), transparent 55%);
+      opacity: 0;
+      transition: opacity 0.6s ease;
+      pointer-events: none;
+    }
 
-Your live website will reflect the changes after you replace index.html in GitHub and commit the update.
+    .card:hover {
+      transform: translateY(-6px) translateZ(0) scale(1.01);
+      border-color: rgba(244, 114, 182, 0.55);
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 1);
+    }
 
+    .card:hover::before {
+      opacity: 1;
+    }
 
+    .card-header-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
 
+    .chip {
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      color: #e5e7eb;
+    }
 
+    .card-title {
+      font-size: 0.97rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
 
+    .card-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
 
-send me the code
-Sai Kiran, here is the complete updated HTML code for your portfolio, including your EXL assignment ending in November 2026 and your new ASM AWS WorkSpaces assignment starting in December 2026.
+    .card-meta span {
+      margin-right: 8px;
+    }
 
+    .card ul {
+      padding-left: 18px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      display: grid;
+      gap: 4px;
+      line-height: 1.45;
+    }
 
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 9px;
+      font-size: 0.75rem;
+    }
 
+    .tag {
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+    }
 
-          <div class="cert">
-            <strong>
-              GenAI Academy: White Belt
-            </strong>
-            <small>
-              NTT DATA Inc | Mar 2025 | ID: 13762441
-            </small>
-          </div>
- 
-          <div class="cert">
-            <strong>
-              Career Essentials in System Administration
-            </strong>
-            <small>
-              Microsoft &amp; LinkedIn | Jun 2024
-            </small>
-          </div>
- 
-          <div class="cert">
-            <strong>
-              Citrix XenDesktop 7:
-              Administration &amp; Virtual Machines
-            </strong>
-            <small>
-              Skillsoft | Jun 2024 | ID: 9608362
-            </small>
-          </div>
- 
+    /* GRID HELPERS */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    /* SKILLS */
+    .skills-group {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+    }
+
+    .skills-group h4 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: #a5b4fc;
+      margin-bottom: 5px;
+    }
+
+    .skill-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .skill-pill {
+      font-size: 0.78rem;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(17, 24, 39, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      color: var(--text-muted);
+    }
+
+    /* TIMELINE (Experience) */
+    .timeline {
+      position: relative;
+      margin-top: 8px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 13px;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background: linear-gradient(to bottom, #4f46e5, transparent);
+      opacity: 0.8;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 32px;
+      margin-bottom: 24px;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: 7px;
+      top: 6px;
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      border: 2px solid #4f46e5;
+      background: #0f172a;
+      box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.25);
+    }
+
+    .timeline-role {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .timeline-company {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .timeline-dates {
+      font-size: 0.78rem;
+      color: #a5b4fc;
+      margin-bottom: 6px;
+    }
+
+    .timeline ul {
+      padding-left: 18px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      display: grid;
+      gap: 4px;
+    }
+
+    /* CERTIFICATIONS */
+    .cert-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      font-size: 0.84rem;
+    }
+
+    .cert-item {
+      border-radius: 14px;
+      padding: 10px 12px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+    }
+
+    .cert-title {
+      font-weight: 500;
+      margin-bottom: 3px;
+    }
+
+    .cert-meta {
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
+
+    /* CONTACT */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(260px, 1fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .field-row {
+      display: grid;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .field-row label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .field-row input,
+    .field-row textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: rgba(15, 23, 42, 0.8);
+      color: var(--text-main);
+      font-size: 0.86rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field-row textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    .field-row input:focus,
+    .field-row textarea:focus {
+      border-color: #a855f7;
+      box-shadow: 0 0 0 1px rgba(168, 85, 247, 0.7);
+    }
+
+    .contact-info {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      display: grid;
+      gap: 10px;
+    }
+
+    .contact-info span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .contact-info i {
+      width: 18px;
+      text-align: center;
+    }
+
+    footer {
+      margin-top: 36px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: center;
+      opacity: 0.8;
+    }
+
+    /* SCROLL REVEAL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px) translateZ(0);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0) translateZ(0);
+    }
+
+    /* PAGE TRANSITION OVERLAY */
+    .page-transition {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 0 0, #4f46e5, #020617);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 1;
+      transform: scale(1);
+      transform-origin: center;
+      transition: opacity 0.8s ease-out, transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .page-transition-inner {
+      text-align: center;
+      color: #e5e7eb;
+    }
+
+    .page-transition-inner h1 {
+      font-size: 1.6rem;
+      margin-bottom: 8px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .page-transition-inner p {
+      font-size: 0.85rem;
+      color: #c4b5fd;
+    }
+
+    body.page-loaded .page-transition {
+      opacity: 0;
+      transform: scale(1.08);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 800px) {
+      .nav {
+        position: static;
+        border-radius: 18px;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-photo-wrapper {
+        order: -1;
+        margin-bottom: 10px;
+      }
+
+      .page-wrapper {
+        padding-inline: 14px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline::before {
+        left: 10px;
+      }
+
+      .timeline-item {
+        padding-left: 26px;
+      }
+
+      .timeline-dot {
+        left: 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- PAGE TRANSITION OVERLAY -->
+  <div class="page-transition">
+    <div class="page-transition-inner">
+      <h1>SKS</h1>
+      <p>Loading your infrastructure portfolio...</p>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <div class="nav-logo">
+      <div class="logo-badge">SK</div>
+      <span>Sai Kiran Sangeeta</span>
+    </div>
+
+    <div class="nav-links">
+      <a href="#home" class="active">Home</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#contact">Contact</a>
+    </div>
+
+    <div class="nav-cta">
+      <a href="mailto:kiran.sangeeta99@gmail.com" class="btn">
+        <i class="fa-regular fa-paper-plane"></i>
+        Email
+      </a>
+    </div>
+  </nav>
+
+  <main class="page-wrapper">
+    <!-- HERO / HOME -->
+    <section id="home" class="section hero reveal">
+      <div>
+        <div class="hero-role-pill">
+          <i class="fa-solid fa-circle"></i>
+          Open for Sr. Citrix / AVD roles
         </div>
- 
-      </section>
- 
-      <!-- EDUCATION -->
-      <section id="education">
- 
-        <h2>Education</h2>
- 
+
+        <p class="hero-subtitle">
+  Sr. Citrix / AVD / Windows Administrator · IT Infrastructure Specialist<br>
+  <span style="font-size: 0.92rem; color: #a5f3fc;">
+    Azure Certified (AZ-104, AZ-900) · ITIL® 4 Certified
+  </span>
+</p>
+
+
+        <p class="hero-summary">
+          IT Infrastructure Specialist with 7+ years of experience designing, implementing,
+          and supporting large-scale Citrix, AVD, and Windows environments. Skilled in
+          XenApp/XenDesktop 6.5–2402 LTSR, PVS/MCS, NetScaler, VMware, and Azure Cloud—
+          focused on performance, stability, and ITIL-based operations.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">
+            <i class="fa-regular fa-handshake"></i>
+            Get in touch
+          </a>
+          <a href="https://github.com/Saikiransangeeta99-ai" target="_blank" rel="noopener noreferrer" class="btn">
+            <i class="fa-brands fa-github"></i>
+            GitHub
+          </a>
+          <a href="https://www.linkedin.com/in/saikiran-sangeeta-b8bab2256/" target="_blank" class="btn">
+            <i class="fa-brands fa-linkedin"></i>
+            LinkedIn
+          </a>
+        </div>
+
+        <div class="hero-meta">
+          <span><i class="fa-solid fa-location-dot"></i> Hyderabad, India</span>
+          <span><i class="fa-solid fa-phone"></i> +91&nbsp;94942&nbsp;59982</span>
+          <span><i class="fa-solid fa-cloud"></i> Citrix · AVD · Azure · VMware · AWS WorkSpaces</span>
+        </div>
+      </div>
+
+      <div class="hero-photo-wrapper">
+        <div class="hero-orbit">
+          <div class="hero-photo">
+            <!-- Put your attached face photo as profile-photo.jpg in same folder -->
+            <img src="profile-photo.jpg" alt="Sai Kiran Sangeeta" />
+          </div>
+          <div class="hero-photo-label">
+            7+ years in Infrastructure
+          </div>
+          <div class="floating-chip">
+            <i class="fa-solid fa-shield-halved"></i>
+            Enterprise-grade VDI
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="section reveal">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Experience</h2>
+          <p class="section-subtitle">
+            NTT DATA client engagements in AWS WorkSpaces, Citrix, AVD, and Windows infrastructure.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-role">Senior MS Engineer | AWS WorkSpaces Support</div>
+              <div class="timeline-company">NTT DATA &middot; ASM Client</div>
+              <div class="timeline-dates">Dec 2026 &ndash; Present</div>
+              <ul>
+                <li>Transitioning into Amazon WorkSpaces operational support through knowledge-transfer and shadowing sessions.</li>
+                <li>Learning WorkSpaces infrastructure, user access, connection health, and incident triage workflows.</li>
+                <li>Preparing to troubleshoot login, connectivity, and performance issues as access and support scope are confirmed.</li>
+                <li>Clarifying BAU ownership, image management, provisioning, maintenance, and escalation responsibilities.</li>
+                <li>Documenting operational procedures and following approved ITIL incident, request, and change processes.</li>
+              </ul>
+            </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-role">Sr. Citrix / Azure Administrator | EXL Client</div>
+            <div class="timeline-company">NTT DATA &middot; Hyderabad</div>
+            <div class="timeline-dates">Oct 2022 &ndash; Nov 2026</div>
+            <ul>
+              <li>
+                L2 support for global Citrix environments with 5000+ concurrent users,
+                managing XenApp/XenDesktop 6.0–2402, StoreFront, and Citrix Cloud.
+              </li>
+              <li>
+                Administered DDCs, PVS/MCS, vDisks, golden images, and master images for
+                pooled and dedicated VDIs.
+              </li>
+              <li>
+                Managed NetScaler load balancing, SSL certificates, session policies, and
+                Symantec VIP MFA for secure remote access.
+              </li>
+              <li>
+                Troubleshot login failures, session slowness, profile issues, and ICA/IMA
+                connectivity using Citrix Director and EdgeSight.
+              </li>
+              <li>
+                Supported VMware ESXi/vCenter, VM templates, snapshots, vMotion, and storage
+                performance for Citrix workloads.
+              </li>
+              <li>
+                Achieved 99.7% VDI uptime and reduced incident volume by 30% via proactive
+                monitoring and image standardization.
+              </li>
+            </ul>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-role">Sr. Citrix / System (Windows) Administrator</div>
+            <div class="timeline-company">ITC Infotech &middot; Hyderabad</div>
+            <div class="timeline-dates">Aug 2017 &ndash; Oct 2022</div>
+            <ul>
+              <li>
+                Implemented and administered Citrix XenApp 6.5/7.x/1912 LTSR and
+                XenDesktop 5.6/7.x/1912 LTSR across global sites.
+              </li>
+              <li>
+                Managed CVAD 1912/2203 LTSR supporting 15,000+ concurrent users with PVS/MCS
+                based VDI infrastructure.
+              </li>
+              <li>
+                Configured NetScaler 12.1/13.1 for load balancing, SSL offload, GSLB, and
+                high-availability designs.
+              </li>
+              <li>
+                Led migrations (XenApp 6.5 → 7.x), infrastructure refreshes, and Azure/Citrix
+                Cloud integrations.
+              </li>
+              <li>
+                Increased application launch success by 15% and cut troubleshooting time by
+                40% by creating SOPs and technical runbooks.
+              </li>
+              <li>
+                Followed ITIL practices (Incident, Change, Problem) using ServiceNow and
+                produced RCA and operations documentation.
+              </li>
+            </ul>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-role">AVD Engineer (L1)</div>
+            <div class="timeline-company">Enterprise Azure Environments</div>
+            <div class="timeline-dates">Parallel responsibilities</div>
+            <ul>
+              <li>
+                Assisted in deploying AVD host pools, session hosts, and master images using
+                Azure Portal and automation.
+              </li>
+              <li>
+                Monitored performance using Azure Monitor and Log Analytics, and optimized
+                autoscaling for cost and stability.
+              </li>
+              <li>
+                Troubleshot FSLogix profile containers, profile loading failures, and
+                storage-related issues.
+              </li>
+              <li>
+                Implemented Conditional Access and MFA in coordination with security teams;
+                automated health checks with PowerShell and Azure Automation.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+      <!-- ASM PROJECT -->
+      <section id="projects" class="section reveal">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Projects</h2>
+            <p class="section-subtitle">Current client engagement and support focus.</p>
+          </div>
+        </div>
         <div class="card">
- 
-          <strong>B.Sc (Computers)</strong>
- 
-          <p>
-            Sri Venkateswara University (SVU), India
-          </p>
- 
-          <p class="muted">
-            2012 – 2015
-          </p>
- 
+          <div class="card-header-line"><span class="chip">NTT DATA &middot; ASM Client</span><span>Dec 2026 &ndash; Present</span></div>
+          <h3 class="card-title">ASM | Amazon WorkSpaces Support</h3>
+          <p class="card-meta">Cloud virtual desktop operations &middot; Knowledge transfer &amp; BAU readiness</p>
+          <ul>
+            <li>Amazon WorkSpaces environment familiarization, health checks, and operational support processes.</li>
+            <li>Login, connectivity, and performance incident investigation workflows.</li>
+            <li>Image management and lifecycle activities subject to confirmed support ownership and change approval.</li>
+            <li>Incident documentation, escalation coordination, and support runbooks.</li>
+          </ul>
+          <div class="tag-row">
+            <span class="tag">Amazon WorkSpaces</span><span class="tag">Cloud VDI</span>
+            <span class="tag">Support Transition</span><span class="tag">ITIL</span>
+          </div>
         </div>
- 
       </section>
- 
-    </aside>
- 
+    <!-- SKILLS -->
+    <section id="skills" class="section reveal">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Technical Skills</h2>
+          <p class="section-subtitle">
+            Citrix, AVD, Windows, VMware, ITIL operations, and AWS WorkSpaces support transition.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="skills-group">
+            <div>
+              <h4>Citrix</h4>
+              <div class="skill-pills">
+                <span class="skill-pill">XenApp 6.5 / 7.x / 7.15</span>
+                <span class="skill-pill">XenDesktop 5.6 / 7.x / 1912 / 2402 LTSR</span>
+                <span class="skill-pill">CVAD 1912 / 2203 / 2402</span>
+                <span class="skill-pill">PVS / MCS, vDisk streaming</span>
+                <span class="skill-pill">StoreFront &amp; Web Interface</span>
+                <span class="skill-pill">Citrix Director &amp; EdgeSight</span>
+                <span class="skill-pill">NetScaler Gateway &amp; LB</span>
+                <span class="skill-pill">Citrix Policies &amp; GPO</span>
+              </div>
+            </div>
+
+              <div>
+                <h4>Amazon WorkSpaces</h4>
+                <div class="skill-pills">
+                  <span class="skill-pill">WorkSpaces Support Transition</span>
+                  <span class="skill-pill">Health &amp; Status Checks</span>
+                  <span class="skill-pill">Login &amp; Connectivity Triage</span>
+                  <span class="skill-pill">Performance Troubleshooting</span>
+                  <span class="skill-pill">Image Management Support</span>
+                  <span class="skill-pill">BAU &amp; Escalation Processes</span>
+                </div>
+              </div>
+            <div>
+              <h4>AVD &amp; Azure</h4>
+              <div class="skill-pills">
+                <span class="skill-pill">AVD Host Pools &amp; Session Hosts</span>
+                <span class="skill-pill">Azure VM Provisioning</span>
+                <span class="skill-pill">FSLogix Profiles</span>
+                <span class="skill-pill">Azure Monitor &amp; Log Analytics</span>
+                <span class="skill-pill">Conditional Access &amp; MFA</span>
+                <span class="skill-pill">Autoscaling &amp; Health Checks</span>
+                <span class="skill-pill">PowerShell / Azure CLI</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="skills-group">
+            <div>
+              <h4>Windows &amp; VMware</h4>
+              <div class="skill-pills">
+                <span class="skill-pill">Windows Server 2008R2 / 2012 / 2016 / 2019</span>
+                <span class="skill-pill">Windows 7 / 10 / 11</span>
+                <span class="skill-pill">IIS &amp; app dependencies</span>
+                <span class="skill-pill">VMware ESXi / vSphere / vCenter</span>
+                <span class="skill-pill">Templates &amp; Cloning</span>
+                <span class="skill-pill">vMotion, Snapshots</span>
+                <span class="skill-pill">P2V / V2V Migrations</span>
+              </div>
+            </div>
+
+            <div>
+              <h4>ITSM &amp; Tooling</h4>
+              <div class="skill-pills">
+                <span class="skill-pill">ITIL Processes (Incident / Change / Problem)</span>
+                <span class="skill-pill">ServiceNow</span>
+                <span class="skill-pill">BMC Remedy</span>
+                <span class="skill-pill">HP SM9</span>
+                <span class="skill-pill">ControlUp Monitoring</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Education card -->
+      <div class="section" style="margin-top:26px;margin-bottom:0;">
+        <div class="card grid-2">
+          <div>
+            <div class="card-header-line">
+              <span class="chip">Education</span>
+            </div>
+            <div class="card-title">B.Sc. in Computers</div>
+            <div class="card-meta">
+              Sri Venkateswara University (SVU), India &middot; 2012 &ndash; 2015
+            </div>
+            <p style="font-size:0.86rem;color:var(--text-muted);margin-top:6px;">
+              Strong foundation in computer science fundamentals, operating systems, networking,
+              and system administration that supports modern virtualization and cloud work.
+            </p>
+          </div>
+
+          <div>
+            <div class="card-header-line">
+              <span class="chip">Highlights</span>
+            </div>
+            <ul>
+              <li>7+ years in Citrix, Windows, and AVD infrastructure.</li>
+              <li>Experience with large global farms (5k–15k+ users).</li>
+              <li>Driven by stability, performance, and clear documentation.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section id="certifications" class="section reveal">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Certifications</h2>
+          <p class="section-subtitle">
+            Continuous learning in virtualization, Azure, project management, and GenAI.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="cert-list">
+          <div class="cert-item">
+            <div class="cert-title">CCNA 2020: Virtualization Concepts</div>
+            <div class="cert-meta">Skillsoft &middot; Nov 2025 &middot; ID: 17248289</div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-title">
+              Microsoft Azure Administrator: Management Groups &amp; Resource Groups
+            </div>
+            <div class="cert-meta">Skillsoft &middot; Nov 2025 &middot; ID: 17248415</div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-title">Project Management Foundations</div>
+            <div class="cert-meta">LinkedIn Learning &middot; Nov 2025</div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-title">Learning Virtualization</div>
+            <div class="cert-meta">LinkedIn Learning &middot; Apr 2025</div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-title">GenAI Academy: White Belt</div>
+            <div class="cert-meta">NTT DATA Inc &middot; Mar 2025 &middot; ID: 13762441</div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-title">Career Essentials in System Administration</div>
+            <div class="cert-meta">Microsoft &amp; LinkedIn &middot; Jun 2024</div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-title">
+              Citrix XenDesktop 7: Administration &amp; Virtual Machines
+            </div>
+            <div class="cert-meta">Skillsoft &middot; Jun 2024 &middot; ID: 9608362</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section reveal">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Contact</h2>
+          <p class="section-subtitle">
+            Let’s discuss how I can help stabilize and optimize your Citrix / AVD environment.
+          </p>
+        </div>
+      </div>
+
+      <div class="contact-grid">
+        <div class="card">
+          <form onsubmit="event.preventDefault(); alert('This is a static GitHub Pages site. Please contact me via email or LinkedIn.');">
+            <div class="field-row">
+              <label for="name">Name</label>
+              <input id="name" type="text" placeholder="Your name" />
+            </div>
+            <div class="field-row">
+              <label for="email">Email</label>
+              <input id="email" type="email" placeholder="you@example.com" />
+            </div>
+            <div class="field-row">
+              <label for="message">Message</label>
+              <textarea
+                id="message"
+                placeholder="Tell me about your Citrix / AVD / Windows requirements..."
+              ></textarea>
+            </div>
+            <div style="margin-top:12px;">
+              <button type="submit" class="btn btn-primary">
+                <i class="fa-regular fa-paper-plane"></i>
+                Send Message
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="contact-info">
+            <span>
+              <i class="fa-solid fa-phone"></i>
+              +91&nbsp;94942&nbsp;59982
+            </span>
+            <span>
+              <i class="fa-solid fa-envelope"></i>
+              <a href="mailto:kiran.sangeeta99@gmail.com" style="color:inherit;text-decoration:none;">
+                kiran.sangeeta99@gmail.com
+              </a>
+            </span>
+            <span>
+              <i class="fa-brands fa-linkedin"></i>
+              <a href="https://www.linkedin.com/in/saikiran-sangeeta-b8bab2256/"
+                 target="_blank" style="color:inherit;text-decoration:none;">
+                linkedin.com/in/saikiran-sangeeta-b8bab2256
+              </a>
+            </span>
+            <span>
+              <i class="fa-brands fa-github"></i>
+              <a href="https://saikiransangeeta99-ai.github.io/"
+                 target="_blank" style="color:inherit;text-decoration:none;">
+                saikiransangeeta99-ai.github.io
+              </a>
+            </span>
+            <span>
+              <i class="fa-solid fa-location-dot"></i>
+              Hyderabad, Telangana, India
+            </span>
+            <span>
+              <i class="fa-solid fa-clock"></i>
+              Preferred roles: Sr. Citrix / AVD / Windows Administrator
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      &copy; <span id="year"></span> Sai Kiran Sangeeta. All rights reserved.
+    </footer>
   </main>
- 
-  <!-- FOOTER -->
-  <footer>
-    &copy; <span id="year"></span>
-    Sai Kiran Sangeeta |
-    Senior MS Engineer |
-    Citrix / AVD / AWS WorkSpaces
-  </footer>
- 
-</div>
- 
-<script>
-  document.getElementById("year").textContent =
-    new Date().getFullYear();
-</script>
- 
+
+  <script>
+    // page transition
+    window.addEventListener("load", () => {
+      document.body.classList.add("page-loaded");
+    });
+
+    // current year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // smooth scroll + active nav
+    const navLinks = document.querySelectorAll(".nav-links a");
+    navLinks.forEach((link) => {
+      link.addEventListener("click", (e) => {
+        const targetId = link.getAttribute("href");
+        if (!targetId.startsWith("#")) return;
+        e.preventDefault();
+        const target = document.querySelector(targetId);
+        if (!target) return;
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    const sections = document.querySelectorAll("section");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in-view");
+            const id = entry.target.getAttribute("id");
+            navLinks.forEach((l) => {
+              l.classList.toggle("active", l.getAttribute("href") === "#" + id);
+            });
+          }
+        });
+      },
+      { threshold: 0.3 }
+    );
+
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+  </script>
 </body>
 </html>
-What's updated
-New experience: NTT DATA, ASM Client, December 2026 to Present.
-Previous experience: NTT DATA, EXL Client, October 2022 to November 2026.
-New project: ASM | AWS WorkSpaces Support.
-Skills: Added AWS WorkSpaces support and transition responsibilities.
-Existing content: Preserved your Citrix, AVD, VMware, certifications, and education details.
-The ASM section describes your current transition and support scope without overstating completed production work.
-
-
-
-
-
-Sources
-
-give me url to access
-🌐 Your Portfolio Website:
-
-https://saikiransangeeta99-ai.github.io/
-
-🔗 GitHub Repository:
-
-https://github.com/Saikiransangeeta99-ai/SaikiranSangeeta.github.io
-
-Note: Your latest changes will appear on the website after you commit the updated index.html file to the repository and GitHub Pages publishes it.
-
-
-
-
-
-
-still not updated
-Sai Kiran, I found the problem! ✅
-
-You have two different GitHub repositories, and we've been working with the wrong one for your live website.
-github
-
-🔴 Why your portfolio isn't updating
-Repository 1: SaikiranSangeeta.github.io
-
-This is the repository we've been discussing.
-
-Repository 2: https://github.com/Saikiransangeeta99-ai/saikiransangeeta99-ai.github.io
-
-This is the repository matching your live website's address.
-
-Your live website still displays the old content.
-github
-
-✅ Solution: Update the correct repository
-Step 1: Open this repository:
-
-👉 https://github.com/Saikiransangeeta99-ai/saikiransangeeta99-ai.github.io
-
-Step 2: Click index.html.
-
-Step 3: Click the pencil icon to edit the file.
-
-Step 4: Replace the existing HTML with the complete updated code I provided.
-
-Step 5: Click Commit changes and confirm the commit to the main branch.
-
-🌐 Check your updated portfolio
-https://saikiransangeeta99-ai.github.io/
-
-Allow a few minutes for GitHub Pages to deploy the changes, then refresh the website.
-
-Important
-Use the second repository from now on.
-
-That repository's name matches the GitHub Pages URL you're trying to update. This explains why editing the first repository wasn't updating the website.
-
-Once you've committed the code to the second repository, your new NTT DATA | ASM Client (December 2026 – Present) experience should appear after deployment.
-
-
-
-
-
-
-Sources
-
-expand 4th point
-Step 4: Replace the existing HTML code with the updated portfolio code
-Follow these steps carefully to update your Saikiran Sangeeta Portfolio.
-
-1. Open the correct GitHub repository
-
-https://github.com/Saikiransangeeta99-ai/saikiransangeeta99-ai.github.io
-
-2. Open the HTML file
-
-Make sure you're on the main branch.
-Find the file named index.html.
-Click it to open the existing website code.
-3. Enter edit mode
-
-Look at the top-right corner of the file.
-Click the pencil icon (Edit this file).
-GitHub will open the code editor.
-4. Remove the old HTML code
-
-Click anywhere inside the code editor.
-Press Ctrl + A to select all the existing code.
-Press Backspace or Delete.
-5. Copy the updated portfolio code
-
-Open my previous response containing the complete HTML code.
-
-Find the code beginning with <!DOCTYPE html>.
-Click Copy code at the top-right of the code block.
-Make sure you've copied the entire code, including the closing </html> tag.
-6. Paste the new HTML code
-
-Return to the GitHub editor.
-Click inside the empty editor.
-Press Ctrl + V.
-Confirm the code begins with <!DOCTYPE html> and ends with </html>.
-7. Verify the updated experience
-
-Before saving, press Ctrl + F and search for:
-
-ASM Client
-
-You should find:
-
-NTT DATA | ASM Client
-December 2026 – Present
-Senior MS Engineer | AWS WorkSpaces Support
-Also search for:
-
-EXL Client
-
-You should find:
-
-NTT DATA | EXL Client
-October 2022 – November 2026
-Step 5: Save your changes
-Click the green Commit changes button.
-
-Enter the commit message:
-
-Updated portfolio with ASM AWS WorkSpaces experience
-
-Select Commit directly to the main branch.
-
-Click Commit changes again.
-
-Step 6: View your updated website
-Open:
-
-🌐 Saikiran Sangeeta Portfolio
-
-Wait a few minutes for GitHub Pages to publish the changes.
-
-Then press Ctrl + Shift + R to refresh.
-
-✅ Your portfolio should now display the new ASM AWS WorkSpaces experience, along with your previous EXL experience.
-
-Note: This replaces the existing website design with the updated HTML design. Your old version remains available in GitHub's commit history.
-
-
-
-
-
-
-
-I don’t have the updated HTML—generate it
-
-How do I check whether GitHub Pages deployed?
-
-What if I can’t find index.html?
-
-
-
-
-
-AI-generated content may be incorrect
